@@ -37,10 +37,14 @@
     "n8nNodesApiVersion": 1,
     "credentials": [],
     "nodes": [
-      "dist/nodes/BackgroundColour/BackgroundColour.node.js"
+      "dist/nodes/BackgroundFill/BackgroundFill.node.js"
     ]
   },
+  "dependencies": {
+    "sharp": "^0.33.5"
+  },
   "devDependencies": {
+    "@types/node": "^24.5.2",
     "@typescript-eslint/parser": "~8.32.0",
     "eslint": "^8.57.0",
     "eslint-plugin-n8n-nodes-base": "^1.16.3",

@@ -2,43 +2,28 @@
 
 # n8n-nodes-background-colour
 
-An n8n community node that adds a background colour field to each item.
+Background Fill: replace transparency with a solid background color using sharp.
 
-To make your custom node available to the community, you must create it as an npm package, and [submit it to the npm registry](https://docs.npmjs.com/packages-and-modules/contributing-packages-to-the-registry).
-
-If you would like your node to be available on n8n cloud you can also [submit your node for verification](https://docs.n8n.io/integrations/creating-nodes/deploy/submit-community-nodes/).
-
-## Prerequisites
-
-You need the following installed on your development machine:
-
-* [git](https://git-scm.com/downloads)
-* Node.js and npm. Minimum version Node 20. You can find instructions on how to install both using nvm (Node Version Manager) for Linux, Mac, and WSL [here](https://github.com/nvm-sh/nvm). For Windows users, refer to Microsoft's guide to [Install NodeJS on Windows](https://docs.microsoft.com/en-us/windows/dev-environment/javascript/nodejs-on-windows).
-* Install n8n with:
-  ```
-  npm install n8n -g
-  ```
-* Recommended: follow n8n's guide to [set up your development environment](https://docs.n8n.io/integrations/creating-nodes/build/node-development-environment/).
-
-## Using this node
-
-Install into your n8n instance:
+## Install
 
 ```
 npm install n8n-nodes-background-colour
 ```
 
-Add the Background Colour node to your workflow and configure:
+## Usage
 
-- Colour: e.g. `#ff9900`, `red`, or `rgb(255,0,0)`
-- Output Field: field name to store the value (default `backgroundColour`)
+- Add the Background Fill node.
+- Configure:
+  - Binary Property: input binary key (default `image`)
+  - Hex Color: e.g. `#0A84FF`
+  - Output Property: binary key to write (default `output`)
+  - Output Format: PNG | JPEG | WEBP
+  - Resize to Input Size: keep original dimensions
 
-The node writes the chosen colour value to each input item's JSON under the configured field name.
+### Example
 
-## More information
-
-Refer to our [documentation on creating nodes](https://docs.n8n.io/integrations/creating-nodes/) for detailed information on building your own nodes.
+Given a PNG with transparent areas in `binary.image`, the node outputs an image with the background filled to the specified color at `binary.output`.
 
 ## License
 
-[MIT](https://github.com/n8n-io/n8n-nodes-starter/blob/master/LICENSE.md)
+MIT
